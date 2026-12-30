@@ -10,7 +10,7 @@ From the repository root:
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4173/en/`. `/` redirects to the saved language, or to English.
+Open `http://127.0.0.1:4173/en/`. `/` is the language start. If a language is already saved, it goes to `/en/` or `/sl/`.
 
 `npm start` runs the same local server.
 
@@ -19,9 +19,10 @@ Open `http://127.0.0.1:4173/en/`. `/` redirects to the saved language, or to Eng
 ## Folder structure
 
 ```text
-index.html          Redirects to /en/ or /sl/
+index.html          Language start. Returning visitors with a saved language go to /en/ or /sl/
 en/index.html       English page
 sl/index.html       Slovenian page
+404.html            Missing pages
 css/styles.css      The frame: header, name and pieces, lists, contact, light and dark theme
 js/boot.js          Applies the saved theme before paint
 css/shows.css       The four main project sections, each in the look of its own app
@@ -31,8 +32,10 @@ fonts/              Self-hosted fonts: Familjen Grotesk for the frame, the rest 
 img/                Borvane HelpDesk wordmark, used as a mask
 favicon.svg         Site icon
 og.jpg              Link preview image
-robots.txt          Crawler rules
-sitemap.xml         English and Slovenian URLs
+robots.txt          Crawler rules, including AI crawlers
+sitemap.xml         Language start, English and Slovenian URLs
+llms.txt            Short factual summary for AI assistants
+_headers            Content types for crawler files on Cloudflare Pages
 scripts/stamp.js    Writes the content hashes, see above
 package.json        Local start script and the hash script
 ```
@@ -61,4 +64,4 @@ Borvane HelpDesk, Ecom Autopilot, Kalo and Kader each have a full-screen section
 - Put a profile photo at `photo.jpg` in the repository root. The page shows it in the About section when that file is present.
 - Put a CV at `cv.pdf` in the repository root. The link in the contact section stays hidden until that file is present.
 
-Canonical URLs and the sitemap currently use `https://lovrocus.si`.
+Canonical URLs and the sitemap currently use `https://lovrocus.si`. Search Console can be verified with a DNS TXT record on the domain, or with an HTML meta tag on `/`, `/en/` and `/sl/`.
