@@ -2,6 +2,7 @@ Fonts in this folder, all under the SIL Open Font License 1.1:
 
 - IBM Plex Sans, IBM Plex Mono: Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 - Public Sans: Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
+- Familjen Grotesk: Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk), reduced to the characters this site uses
 - Manrope: Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 - DM Serif Display: Copyright 2014-2018 Adobe, with Reserved Font Name 'Source'; Copyright 2019 Google LLC
 

@@ -20,12 +20,12 @@ Open `http://127.0.0.1:4173/en/`. `/` redirects to the saved language, or to Eng
 index.html          Redirects to /en/ or /sl/
 en/index.html       English page
 sl/index.html       Slovenian page
-css/styles.css      Styles, including light and dark theme
+css/styles.css      The frame: header, name and pieces, lists, contact, light and dark theme
 js/boot.js          Applies the saved theme before paint
 css/shows.css       The four main project sections, each in the look of its own app
-js/site.js          Theme toggle, language memory, photo and CV checks
+js/site.js          Theme toggle, language memory, photo and CV checks, the pieces around the name, the call counter
 js/shows.js         Scroll animations of the four project sections
-fonts/              Self-hosted fonts of the four apps (SIL Open Font License, see OFL.txt)
+fonts/              Self-hosted fonts: Familjen Grotesk for the frame, the rest for the four apps (SIL Open Font License, see OFL.txt)
 img/                Borvane HelpDesk wordmark, used as a mask
 favicon.svg         Site icon
 og.jpg              Link preview image
@@ -33,6 +33,15 @@ robots.txt          Crawler rules
 sitemap.xml         English and Slovenian URLs
 package.json        Local start script
 ```
+
+## The frame around the projects
+
+Everything that is not one of the four project sections is grey, set in Familjen Grotesk. All colour comes from the pieces that lie around the name and the contact, so keep other colours out of `css/styles.css`.
+
+- A piece is a part of a scene from the project sections, copied into a link to its section (`.piece` in the HTML). Pieces keep the light colours of their app in the dark theme too (`:not(.piece)` in `css/shows.css`).
+- The place, turn and size of a piece are `--x`, `--y`, `--r` and `--s` in `css/styles.css`, with their own values for phones.
+- With a mouse the pieces can be dragged around. A click without a drag opens the project.
+- `og.jpg` is a screenshot of the name and the pieces at 1200 x 630.
 
 ## Project sections
 
@@ -46,7 +55,7 @@ Borvane HelpDesk, Ecom Autopilot, Kalo and Kader each have a full-screen section
 
 ## Photo and CV
 
-- Put a profile photo at `photo.jpg` in the repository root. The page replaces the initials avatar when that file is present.
-- Put a CV at `cv.pdf` in the repository root. The download link stays hidden until that file is present.
+- Put a profile photo at `photo.jpg` in the repository root. The page shows it in the About section when that file is present.
+- Put a CV at `cv.pdf` in the repository root. The link in the contact section stays hidden until that file is present.
 
 Canonical URLs and the sitemap currently use `https://lovrocus.si`.

@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#1c1915"/>
-  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#f4f1ea">LČ</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#17191b"/><path fill="#f4f5f6" transform="translate(15.24 54.33) scale(0.0444 -0.0444)" d="M387 -15Q217 -15 124 92Q30 199 30 390Q30 579 122 687Q214 795 386 795Q489 795 562 756Q635 718 676 650Q717 582 724 494H557Q549 576 504 622Q459 669 387 669Q296 669 250 596Q204 523 204 389Q204 250 252 180Q299 111 386 111Q461 111 506 159Q550 207 557 286H724Q717 198 676 130Q635 62 562 24Q490 -15 387 -15ZM280 840 175 1014V1020H303L371 915H395L455 1020H595V1014L490 840Z"/></svg>
