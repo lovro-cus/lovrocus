@@ -22,13 +22,27 @@ en/index.html       English page
 sl/index.html       Slovenian page
 css/styles.css      Styles, including light and dark theme
 js/boot.js          Applies the saved theme before paint
+css/shows.css       The four main project sections, each in the look of its own app
 js/site.js          Theme toggle, language memory, photo and CV checks
+js/shows.js         Scroll animations of the four project sections
+fonts/              Self-hosted fonts of the four apps (SIL Open Font License, see OFL.txt)
+img/                Borvane HelpDesk wordmark, used as a mask
 favicon.svg         Site icon
 og.jpg              Link preview image
 robots.txt          Crawler rules
 sitemap.xml         English and Slovenian URLs
 package.json        Local start script
 ```
+
+## Project sections
+
+Borvane HelpDesk, Ecom Autopilot, Kalo and Kader each have a full-screen section that is pinned while you scroll. The scroll position is the timeline of its animation.
+
+- The HTML holds the finished scene. `js/shows.js` only moves it, so the page also works without scripts and with reduced motion, where the sections are short and still.
+- Every scene is drawn at a fixed size (860 x 640, on phones 360 x 600) and scaled to the free space.
+- The length of a section is `--len` in `css/shows.css`, in hundredths of the screen height. The timing of single parts is in the `update` function of its scene.
+- All data in the scenes is made up. Keep it that way: the apps are private.
+- The text is in both `en/index.html` and `sl/index.html`, so change both.
 
 ## Photo and CV
 
