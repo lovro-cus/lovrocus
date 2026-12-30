@@ -20,19 +20,28 @@ Open `http://127.0.0.1:4173/en/`. `/` redirects to the saved language, or to Eng
 index.html          Redirects to /en/ or /sl/
 en/index.html       English page
 sl/index.html       Slovenian page
-css/styles.css      Styles, including light and dark theme
+css/styles.css      The frame: header, intro, lists, contact, light and dark theme
 js/boot.js          Applies the saved theme before paint
 css/shows.css       The four main project sections, each in the look of its own app
-js/site.js          Theme toggle, language memory, photo and CV checks
+js/site.js          Theme toggle, language memory, photo and CV checks, the 27,000 ticks, the falling carons
 js/shows.js         Scroll animations of the four project sections
-fonts/              Self-hosted fonts of the four apps (SIL Open Font License, see OFL.txt)
-img/                Borvane HelpDesk wordmark, used as a mask
+fonts/              Self-hosted fonts: Sofia Sans for the frame, the rest for the four apps (SIL Open Font License, see OFL.txt)
+img/                Borvane HelpDesk wordmark (used as a mask), frames from the Storm Goggles videos
 favicon.svg         Site icon
 og.jpg              Link preview image
 robots.txt          Crawler rules
 sitemap.xml         English and Slovenian URLs
 package.json        Local start script
 ```
+
+## The frame around the projects
+
+Everything that is not one of the four project sections is black on yellow (yellow on black in the dark theme), set in Sofia Sans Semi Condensed. All other colours belong to a project, so keep them out of `css/styles.css`.
+
+- Both carons in the big name are separate elements that drop onto the C and the s. The same shape is every arrow on the page (`#caron` in the SVG sprite).
+- The tick field in the About section is exactly 27,000 ticks: `--cols` x `--rows` in `css/styles.css`, 250 x 108 or 125 x 216 on phones. Keep the product when you change one of them.
+- Storm Goggles frames are saved in `img/storm-goggles/`, so visitors load nothing from YouTube. To add a video, save a 480 x 853 webp there and add a list item in both languages.
+- `og.jpg` is a screenshot of the name and the four project labels at 1200 x 630.
 
 ## Project sections
 
@@ -46,7 +55,7 @@ Borvane HelpDesk, Ecom Autopilot, Kalo and Kader each have a full-screen section
 
 ## Photo and CV
 
-- Put a profile photo at `photo.jpg` in the repository root. The page replaces the initials avatar when that file is present.
-- Put a CV at `cv.pdf` in the repository root. The download link stays hidden until that file is present.
+- Put a profile photo at `photo.jpg` in the repository root. The page shows it next to the work and study list when that file is present.
+- Put a CV at `cv.pdf` in the repository root. The link in the contact section stays hidden until that file is present.
 
 Canonical URLs and the sitemap currently use `https://lovrocus.si`.

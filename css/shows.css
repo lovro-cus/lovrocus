@@ -17,62 +17,62 @@
 .sprite { position: absolute; }
 
 /* ---------- colours of each app, light and dark ---------- */
-.show-desk, .jump-desk, [data-world="desk"] {
+.show-desk, [data-world="desk"] {
   --w-bg: #e3e2de; --w-bg2: #d8d7d2; --w-card: #fbfbf9; --w-card2: #f2f2ee; --w-ink: #1a1917; --w-ink2: #5c5a55; --w-ink3: #6f6d67;
   --w-line: rgba(26, 25, 23, .26); --w-hair: rgba(26, 25, 23, .13); --w-strong: rgba(26, 25, 23, .82); --w-grid: rgba(26, 25, 23, .06);
   --w-acc: #1f6674; --w-wash: rgba(31, 102, 116, .1); --w-on: #fbfbf9; --stamp: #a8271c; --amber: #9a6500; --done: #2f6b4f;
   --lift: 0 6px 10px rgba(26, 25, 23, .1), 0 22px 48px rgba(26, 25, 23, .2);
   --w-font: "Plex Sans", "Segoe UI", system-ui, sans-serif; --mono: "Plex Mono", ui-monospace, Consolas, monospace;
 }
-.show-ecom, .jump-ecom, [data-world="ecom"] {
+.show-ecom, [data-world="ecom"] {
   --w-bg: #edf0f2; --w-bg2: #e2e7eb; --w-card: #fff; --w-card2: #f6f8f9; --w-ink: #14212b; --w-ink2: #465562; --w-ink3: #5f6d79;
   --w-line: #d5dce1; --w-hair: #d5dce1; --foil: #e2e7eb; --foil2: #cbd3d9; --w-acc: #0b5c8c; --w-wash: #e1edf5; --w-on: #fff;
   --agent: #7a3fa0; --agent-soft: #f1e7f6; --ok: #1c7448; --ok-soft: #e0f1e7; --cell: #f6f8f9;
   --shade: 0 1px 2px rgba(20, 33, 43, .06), 0 4px 14px rgba(20, 33, 43, .05);
   --w-font: "Public Sans", "Segoe UI", system-ui, sans-serif;
 }
-.show-kalo, .jump-kalo, [data-world="kalo"] {
+.show-kalo, [data-world="kalo"] {
   --w-bg: #f3f4f2; --w-bg2: #e4e7e3; --w-card: #fff; --w-card2: #f7f8f6; --w-ink: #151816; --w-ink2: #5b635d; --w-ink3: #6b736d;
   --w-line: #e4e7e3; --w-hair: #e4e7e3; --w-acc: #15803d; --k-line: #16a34a; --w-wash: #e6f3e9; --w-on: #fff;
   --p: #257de0; --c: #f47230; --f: #00b894; --v: #6a4ce2; --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d;
   --shade: 0 1px 2px rgba(21, 24, 22, .05), 0 8px 24px rgba(21, 24, 22, .07);
   --w-font: "Manrope", "Segoe UI", system-ui, sans-serif;
 }
-.show-kader, .jump-kader, [data-world="kader"] {
+.show-kader, [data-world="kader"] {
   --w-bg: #fff; --w-bg2: #f3f3f3; --w-card: #fff; --w-ink: #111; --w-ink2: #636363; --w-ink3: #636363; --w-line: #dcdcdc; --w-hair: #dcdcdc;
   --w-acc: #111; --w-on: #fff; --red: #c8102e; --w-font: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
 }
 [data-world="kader-dark"] { --w-bg: #000; --w-card: #111; --w-ink: #fff; --w-ink2: #b9b9b9; --w-line: #3a3a3a; --w-acc: #fff; --w-on: #111; }
 
-html[data-theme="dark"] :is(.show-desk, .jump-desk, [data-world="desk"]) {
+html[data-theme="dark"] :is(.show-desk, [data-world="desk"]) {
   --w-bg: #121211; --w-bg2: #1b1b19; --w-card: #1c1c1a; --w-card2: #232320; --w-ink: #ece9e2; --w-ink2: #a3a099; --w-ink3: #96938c;
   --w-line: rgba(236, 233, 226, .26); --w-hair: rgba(236, 233, 226, .14); --w-strong: rgba(236, 233, 226, .72); --w-grid: rgba(236, 233, 226, .05);
   --w-acc: #71b7c2; --w-wash: rgba(113, 183, 194, .14); --w-on: #121211; --stamp: #e2695c; --amber: #e5a94e; --done: #74b993;
   --lift: 0 6px 10px rgba(0, 0, 0, .4), 0 22px 48px rgba(0, 0, 0, .6);
 }
-html[data-theme="dark"] :is(.show-ecom, .jump-ecom, [data-world="ecom"]) {
+html[data-theme="dark"] :is(.show-ecom, [data-world="ecom"]) {
   --w-bg: #0e1419; --w-bg2: #26313a; --w-card: #161e25; --w-card2: #1b252d; --w-ink: #e4eaee; --w-ink2: #a7b3bc; --w-ink3: #93a0aa;
   --w-line: #2a3640; --w-hair: #2a3640; --foil: #26313a; --foil2: #34414b; --w-acc: #5aaee0; --w-wash: #16303f; --w-on: #0e1419;
   --agent: #c08be4; --agent-soft: #2f2239; --ok: #5dc58e; --ok-soft: #173326; --cell: #161e25; --shade: 0 4px 14px rgba(0, 0, 0, .3);
 }
-html[data-theme="dark"] :is(.show-kalo, .jump-kalo, [data-world="kalo"]) {
+html[data-theme="dark"] :is(.show-kalo, [data-world="kalo"]) {
   --w-bg: #0f1110; --w-bg2: #2c312e; --w-card: #1b1e1d; --w-card2: #232725; --w-ink: #eef1ee; --w-ink2: #a5ada7; --w-ink3: #8f9791;
   --w-line: #2c312e; --w-hair: #2c312e; --w-acc: #a3e635; --k-line: #a3e635; --w-wash: #26331a; --w-on: #10130f;
   --p: #338ced; --c: #e76624; --f: #00a888; --v: #9887ef; --shade: 0 8px 24px rgba(0, 0, 0, .35);
 }
 @media (prefers-color-scheme: dark) {
-  html[data-theme="system"] :is(.show-desk, .jump-desk, [data-world="desk"]) {
+  html[data-theme="system"] :is(.show-desk, [data-world="desk"]) {
     --w-bg: #121211; --w-bg2: #1b1b19; --w-card: #1c1c1a; --w-card2: #232320; --w-ink: #ece9e2; --w-ink2: #a3a099; --w-ink3: #96938c;
     --w-line: rgba(236, 233, 226, .26); --w-hair: rgba(236, 233, 226, .14); --w-strong: rgba(236, 233, 226, .72); --w-grid: rgba(236, 233, 226, .05);
     --w-acc: #71b7c2; --w-wash: rgba(113, 183, 194, .14); --w-on: #121211; --stamp: #e2695c; --amber: #e5a94e; --done: #74b993;
     --lift: 0 6px 10px rgba(0, 0, 0, .4), 0 22px 48px rgba(0, 0, 0, .6);
   }
-  html[data-theme="system"] :is(.show-ecom, .jump-ecom, [data-world="ecom"]) {
+  html[data-theme="system"] :is(.show-ecom, [data-world="ecom"]) {
     --w-bg: #0e1419; --w-bg2: #26313a; --w-card: #161e25; --w-card2: #1b252d; --w-ink: #e4eaee; --w-ink2: #a7b3bc; --w-ink3: #93a0aa;
     --w-line: #2a3640; --w-hair: #2a3640; --foil: #26313a; --foil2: #34414b; --w-acc: #5aaee0; --w-wash: #16303f; --w-on: #0e1419;
     --agent: #c08be4; --agent-soft: #2f2239; --ok: #5dc58e; --ok-soft: #173326; --cell: #161e25; --shade: 0 4px 14px rgba(0, 0, 0, .3);
   }
-  html[data-theme="system"] :is(.show-kalo, .jump-kalo, [data-world="kalo"]) {
+  html[data-theme="system"] :is(.show-kalo, [data-world="kalo"]) {
     --w-bg: #0f1110; --w-bg2: #2c312e; --w-card: #1b1e1d; --w-card2: #232725; --w-ink: #eef1ee; --w-ink2: #a5ada7; --w-ink3: #8f9791;
     --w-line: #2c312e; --w-hair: #2c312e; --w-acc: #a3e635; --k-line: #a3e635; --w-wash: #26331a; --w-on: #10130f;
     --p: #338ced; --c: #e76624; --f: #00a888; --v: #9887ef; --shade: 0 8px 24px rgba(0, 0, 0, .35);
@@ -82,27 +82,9 @@ html[data-theme="dark"] :is(.show-kalo, .jump-kalo, [data-world="kalo"]) {
 /* The site header takes the colours of the project under it. */
 .site-header { transition: background-color .35s, border-color .35s, transform .35s cubic-bezier(.22, 1, .36, 1); }
 .site-header[data-world] {
-  --bg: var(--w-bg); --bg-elev: var(--w-card); --ink: var(--w-ink); --muted: var(--w-ink2); --line: var(--w-line); --accent: var(--w-acc);
+  --bg: var(--w-bg); --ink: var(--w-ink); --muted: var(--w-ink2); --line: var(--w-line); --accent: var(--w-acc);
   color: var(--w-ink);
 }
-
-/* ---------- links to the four projects ---------- */
-.jumps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.jump {
-  display: flex; flex-direction: column; gap: 2px; min-height: 104px; justify-content: flex-end; padding: 16px;
-  background: var(--w-bg); color: var(--w-ink); font-family: var(--w-font); text-decoration: none; border: 1px solid var(--w-line);
-  transition: transform .25s cubic-bezier(.22, 1, .36, 1);
-}
-.jump:hover { transform: translateY(-3px); }
-.jump b { font-size: 1.1rem; font-weight: 650; letter-spacing: -.01em; }
-.jump span { font-size: .9rem; color: var(--w-ink2); }
-.jump-desk { border-top: 2px solid var(--w-strong); background-image: linear-gradient(to right, var(--w-grid) 1px, transparent 1px), linear-gradient(var(--w-grid) 1px, transparent 1px); background-size: 24px 24px; }
-.jump-ecom { border-radius: 10px; border-top: 4px solid var(--w-acc); background: var(--w-card); }
-.jump-kalo { border-radius: 20px; background: var(--w-card); box-shadow: inset 0 -5px 0 var(--k-line); }
-.jump-kader { background: #000; color: #fff; border-color: #000; box-shadow: inset 0 2px 0 #fff3; }
-.jump-kader span { color: #b9b9b9; }
-.jump-kader b { font-weight: 700; }
-.jump-kader::before { content: ""; width: 9px; height: 9px; margin-bottom: auto; background: var(--red); }
 
 /* ---------- frame shared by the four sections ---------- */
 .show {
@@ -492,7 +474,6 @@ html:not(.motion) .show-steps li { border-color: var(--w-acc); }
 /* ---------- phones and small tablets ---------- */
 @media (max-width: 1180px) and (min-width: 1000px) { .scene { --k: .8; } }
 @media (max-width: 999px) {
-  .jumps { grid-template-columns: 1fr 1fr; gap: 10px; }
   .show-in { grid-template-columns: minmax(0, 1fr); width: min(620px, 100% - 32px); padding-block: 56px; row-gap: 32px; }
   .scene { height: calc(600px * var(--k)); }
   .scene-in { width: 360px; height: 600px; margin: -300px 0 0 -180px; }

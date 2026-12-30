@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lovro Čuš — avtomatizacija z UI, sistemi za e-trgovine in podatkovni projekti</title>
-    <meta name="description" content="Lovro Čuš gradi avtomatizacijo z umetno inteligenco, sisteme za spletne trgovine ter projekte s podatki in strojnim učenjem. Iz Slovenije.">
+    <title>Lovro Čuš: orodja za spletne trgovine, avtomatizacija z UI in podatki</title>
+    <meta name="description" content="Lovro Čuš zaključuje magisterij na FERI, dela v tehnični podpori pri Telekomu Slovenije in gradi orodja: Borvane HelpDesk, Ecom Autopilot, Kalo in Kader.">
     <link rel="canonical" href="https://lovrocus.si/sl/">
     <link rel="alternate" hreflang="en" href="https://lovrocus.si/en/">
     <link rel="alternate" hreflang="sl" href="https://lovrocus.si/sl/">
@@ -13,16 +13,19 @@
     <meta property="og:locale" content="sl_SI">
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="Lovro Čuš">
-    <meta property="og:description" content="Gradi avtomatizacijo z umetno inteligenco, sisteme za spletne trgovine ter projekte s podatki in strojnim učenjem.">
+    <meta property="og:description" content="Lovro Čuš zaključuje magisterij na FERI, dela v tehnični podpori pri Telekomu Slovenije in gradi orodja: Borvane HelpDesk, Ecom Autopilot, Kalo in Kader.">
     <meta property="og:url" content="https://lovrocus.si/sl/">
-    <meta property="og:image" content="/og.jpg">
+    <meta property="og:image" content="https://lovrocus.si/og.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lovro Čuš">
-    <meta name="twitter:description" content="Gradi avtomatizacijo z umetno inteligenco, sisteme za spletne trgovine ter projekte s podatki in strojnim učenjem.">
+    <meta name="twitter:description" content="Lovro Čuš zaključuje magisterij na FERI, dela v tehnični podpori pri Telekomu Slovenije in gradi orodja: Borvane HelpDesk, Ecom Autopilot, Kalo in Kader.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#ffcf2b" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="/fonts/sofia-sans-semi-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/shows.css">
     <script src="/js/boot.js"></script>
@@ -43,76 +46,32 @@
   </head>
   <body>
     <a class="skip" href="#main">Preskoči na vsebino</a>
-    <header class="site-header">
+    <header class="site-header at-top">
       <div class="wrap header-inner">
-        <a class="brand" href="/sl/">
-          <span class="brand-mark" aria-hidden="true">LČ</span>
-          Lovro Čuš
-        </a>
+        <a class="brand" href="#top" aria-label="Lovro Čuš, na začetek">Lovro Čuš</a>
         <nav class="nav" aria-label="Glavna navigacija">
+          <a href="#helpdesk">Projekti</a>
           <a href="#about">O meni</a>
-          <a href="#projects">Projekti</a>
-          <a href="#experience">Izkušnje</a>
           <a href="#contact">Kontakt</a>
-          <div class="controls">
-            <div class="lang" role="group" aria-label="Jezik">
-              <a href="/en/" data-set-lang="en" hreflang="en" lang="en">EN</a>
-              <a href="/sl/" data-set-lang="sl" aria-current="page" hreflang="sl" lang="sl">SL</a>
-            </div>
-            <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false">Tema</button>
-          </div>
+          <a href="/en/" data-set-lang="en" hreflang="en" lang="en" title="English">EN</a>
+          <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Svetla ali temna tema" title="Svetla ali temna tema"></button>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <div class="wrap hero">
-        <div class="avatar" data-avatar data-photo-alt="Portret Lovra Čuša" role="img" aria-label="Lovro Čuš">LČ</div>
-        <div>
-          <p class="kicker">Slovenija</p>
-          <h1>Lovro Čuš</h1>
-          <p class="lede">Gradim avtomatizacijo z umetno inteligenco, sisteme za spletne trgovine ter projekte s podatki in strojnim učenjem.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">Poglej projekte</a>
-            <a class="btn btn-ghost" href="mailto:lovrocus@gmail.com">E-pošta</a>
-            <a class="btn btn-ghost" data-cv href="/cv.pdf" hidden>Prenesi življenjepis</a>
-          </div>
+      <div class="wrap" id="top">
+        <h1 class="name"><span class="sr">Lovro Čuš</span><span aria-hidden="true"><span class="w">Lovro</span><span class="sp"> </span><span class="w"><span class="l big">C<i>ˇ</i></span>u<span class="l">s<i>ˇ</i></span></span></span></h1>
+        <div class="intro">
+          <p class="lede">Zaključujem magisterij na FERI v Mariboru, delam v tehnični podpori pri Telekomu Slovenije in gradim orodja, ki jih potem tudi sam uporabljam: <a class="tag" data-world="desk" href="#helpdesk" aria-label="Borvane HelpDesk"><span class="w"></span></a>, <a class="tag" data-world="ecom" href="#ecom-autopilot">Ecom Autopilot</a>, <a class="tag" data-world="kalo" href="#kalo"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#kalo-icon"/></svg>Kalo</a> in <a class="tag" data-world="kader" href="#kader"><svg viewBox="0 0 150 283" aria-hidden="true"><use href="#kader-logo"/></svg>Kader</a>.</p>
+        </div>
+        <div class="four" id="projects">
+          <h2><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg>Štirje projekti, vsak v svojem slogu</h2>
+          <p>Podatki v animacijah so izmišljeni.</p>
         </div>
       </div>
-
-      <section id="about">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>O meni</h2>
-          </div>
-          <div class="prose">
-            <p>Sem študent zadnjega semestra magistrskega študija Informatika in podatkovne tehnologije na FERI, Univerza v Mariboru (2025–2027). Od oktobra 2022 delam kot študent v tehnični podpori pri Telekomu Slovenije, kjer sem opravil več kot 27.000 klicev strank in poslovnih uporabnikov.</p>
-            <p>Za spletne trgovine gradim avtomatizacijo: notranji sistem za reklamacije, vračila in zalogo za spletno trgovino Borvane, povezan s Shopifyjem; sistem, ki z umetno inteligenco pripravi izdelke in prodajne strani za Shopify, vključno s prevodi in pretvorbo cen; ter sistem z umetno inteligenco, ki ga še razvijam in ki avtomatizira lansiranje izdelkov na mednarodne trge — od raziskave izdelka do trgovin Shopify in oglasnih kampanj na Meti.</p>
-            <p>Za magisterij delam projekte strojnega učenja in inteligentnih informacijskih sistemov v Pythonu in Google Colabu. Vodim tudi Storm Goggles, YouTube kanal z animiranimi videi, med drugim »A Blizzard Buried Your House for 7 Days«, narejen v 3D slogu in v slogu risank iz tridesetih let.</p>
-          </div>
-          <div class="facts">
-            <div class="fact"><strong>27.000+</strong><span>klicev v podpori pri Telekomu Slovenije</span></div>
-            <div class="fact"><strong>2025–2027</strong><span>magisterij na FERI, Univerza v Mariboru</span></div>
-            <div class="fact"><strong>SL / EN</strong><span>slovenščina materni jezik, angleščina B2</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Projekti</h2>
-            <p class="section-note">Štirje sistemi, ki jih gradim in uporabljam, vsak v svojem slogu. Podatki v animacijah so izmišljeni.</p>
-          </div>
-          <nav class="jumps" aria-label="Glavni projekti">
-            <a class="jump jump-desk" href="#helpdesk"><b>Borvane HelpDesk</b><span>Podpora strankam</span></a>
-            <a class="jump jump-ecom" href="#ecom-autopilot"><b>Ecom Autopilot</b><span>Od povezave do oglasov</span></a>
-            <a class="jump jump-kalo" href="#kalo"><b>Kalo</b><span>Kalorije, teža, treningi</span></a>
-            <a class="jump jump-kader" href="#kader"><b>Kader</b><span>Kratki videi</span></a>
-          </nav>
-        </div>
-      </section>
       <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+        <symbol id="caron" viewBox="0 0 267 182"><path transform="translate(-30 724) scale(1 -1)" d="M154 548 38 618Q30 623 30 632V709Q30 717 34 718 38 720 45 716L164 657 282 716Q297 724 297 709V632Q297 623 290 618L172 548Q164 543 154 548Z"/></symbol>
         <symbol id="lamp" viewBox="0 0 200 200"><path d="M62 92 20 172h132L112 74z" fill="#fff3cf" opacity=".85"/><ellipse cx="122" cy="173" rx="44" ry="8" fill="#0b5c8c" opacity=".18"/><path d="M122 168V118L156 70 108 44" fill="none" stroke="#14212b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="156" cy="70" r="7" fill="#14212b"/><circle cx="122" cy="118" r="6" fill="#14212b"/><rect x="92" y="164" width="60" height="9" rx="4.5" fill="#14212b"/><path d="M116 30 126 58 114 78 60 96 54 80z" fill="#0b5c8c"/><path d="M54 80 60 96 114 78 111 70z" fill="#084a72"/><circle cx="82" cy="91" r="9" fill="#ffe08a"/></symbol>
         <symbol id="m1" viewBox="0 0 80 80"><rect width="80" height="80" fill="#d9c7ae"/><circle cx="40" cy="41" r="31" fill="#b79f7f" opacity=".5"/><circle cx="40" cy="39" r="30" fill="#f7f8f6"/><circle cx="40" cy="39" r="25" fill="#e8d3ab"/><g fill="#d3b983"><circle cx="27" cy="33" r="2"/><circle cx="33" cy="52" r="2"/><circle cx="48" cy="55" r="2"/><circle cx="56" cy="45" r="2"/><circle cx="24" cy="44" r="2"/><circle cx="40" cy="60" r="1.6"/></g><g fill="#fbe89a" stroke="#e9cf6a" stroke-width="1.5"><circle cx="37" cy="27" r="7"/><circle cx="48" cy="33" r="7"/><circle cx="49" cy="44" r="7"/></g><g fill="#cfa94a"><circle cx="37" cy="27" r="1.4"/><circle cx="48" cy="33" r="1.4"/><circle cx="49" cy="44" r="1.4"/></g><g fill="#3f4f9c"><circle cx="31" cy="42" r="3"/><circle cx="37" cy="48" r="3"/><circle cx="28" cy="50" r="3"/></g></symbol>
         <symbol id="m2" viewBox="0 0 80 80"><rect width="80" height="80" fill="#5b6a63"/><circle cx="40" cy="42" r="33" fill="#46534d"/><circle cx="40" cy="40" r="32" fill="#f7f8f6"/><circle cx="40" cy="40" r="25" fill="#eceee9"/><path d="M19 37a22 22 0 0 1 22-20c4 7 2 18-6 24-5 4-12 2-16-4z" fill="#fff" stroke="#dcdfd6"/><g fill="#e3e6dc"><circle cx="28" cy="30" r="1.5"/><circle cx="33" cy="25" r="1.5"/><circle cx="35" cy="34" r="1.5"/><circle cx="27" cy="37" r="1.5"/></g><path d="M45 20c9 1 16 8 17 17-3 5-10 6-15 2s-6-13-2-19z" fill="#d9944a"/><path d="M48 25l10 11M46 31l8 8" stroke="#a9662a" stroke-width="2.5" stroke-linecap="round"/><path d="M23 49c6-6 16-6 23-3s12 3 14 1c-3 9-11 15-20 15-7 0-14-5-17-13z" fill="#4caf50"/><path d="M29 52c5-3 11 1 17-1M35 57c5-2 9 0 13-2" stroke="#2f8a3a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="33" cy="51" r="4" fill="#e4483c"/><circle cx="49" cy="53" r="4" fill="#e4483c"/></symbol>
@@ -287,136 +246,82 @@
         </div>
       </section>
 
-      <section id="more-projects">
-        <div class="wrap">
-          <div class="section-head">
+      <section class="part" id="storm-goggles">
+        <div class="wrap split">
+          <div class="side">
+            <h2>Storm Goggles</h2>
+            <p>Moj kanal na YouTubu: nenavadne zgodbe iz zgodovine v slogu risank iz tridesetih let. Objavljam jih prek Kadra.</p>
+            <a class="more" href="https://www.youtube.com/@StormGoggles">Vsi videi<svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a>
+          </div>
+          <ul class="stills">
+            <li><a href="https://www.youtube.com/shorts/JaJgmztYfSk"><span><img src="/img/storm-goggles/toilet-paper.webp" alt="" width="480" height="853" loading="lazy"></span><b lang="en">One Joke Emptied Every Toilet Paper Shelf</b></a></li>
+            <li><a href="https://www.youtube.com/shorts/BUzSpPkkkTY"><span><img src="/img/storm-goggles/bear.webp" alt="" width="480" height="853" loading="lazy"></span><b lang="en">The Bear Who Joined the Army</b></a></li>
+            <li><a href="https://www.youtube.com/shorts/w6l_zef--yI"><span><img src="/img/storm-goggles/whale.webp" alt="" width="480" height="853" loading="lazy"></span><b lang="en">They Blew Up a Whale. Then It Rained Whale.</b></a></li>
+            <li><a href="https://www.youtube.com/shorts/tmXKSjwR1SY"><span><img src="/img/storm-goggles/peas.webp" alt="" width="480" height="853" loading="lazy"></span><b lang="en">She Shot Peas at Your Window to Wake You Up</b></a></li>
+            <li><a href="https://www.youtube.com/shorts/rsJST0q2khk"><span><img src="/img/storm-goggles/dancing.webp" alt="" width="480" height="853" loading="lazy"></span><b lang="en">They Couldn’t Stop Dancing (1518)</b></a></li>
+            <li><a href="https://www.youtube.com/shorts/-LcWAt_bj7M"><span><img src="/img/storm-goggles/cheese.webp" alt="" width="480" height="853" loading="lazy"></span><b lang="en">The Government Had a Cave Full of Cheese</b></a></li>
+            <li><a href="https://www.youtube.com/shorts/K4LG3HkJt8c"><span><img src="/img/storm-goggles/robot.webp" alt="" width="480" height="853" loading="lazy"></span><b lang="en">This Robot Beat Napoleon at Chess</b></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="part" id="more-projects">
+        <div class="wrap split">
+          <div class="side">
             <h2>Drugi projekti</h2>
-            <p class="section-note">Manjši projekti, študijsko delo in javni repozitoriji na GitHubu.</p>
+            <p>Naloge za faks in manjše stvari. Koda je na GitHubu.</p>
           </div>
-          <div class="grid">
-            <article class="card">
-              <h3>Projekti strojnega učenja</h3>
-              <p>Projekti strojnega učenja in inteligentnih informacijskih sistemov v Pythonu in Google Colabu za magistrski študij.</p>
-              <div class="meta"><span class="chip">Python</span><span class="chip">Strojno učenje</span></div>
-            </article>
-            <article class="card">
-              <h3>Storm Goggles</h3>
-              <p>YouTube kanal z animiranimi videi. Primer je »A Blizzard Buried Your House for 7 Days«, narejen v 3D slogu in v slogu risank iz tridesetih let.</p>
-              <div class="meta"><span class="chip">Animacija</span><span class="chip">YouTube</span></div>
-            </article>
-            <article class="card">
-              <h3>Helpdesk za trgovino Kroj</h3>
-              <p>Fakultetna spletna aplikacija za podporo strankam izmišljene trgovine z oblačili. Vsaka težava z naročilom — vračilo, menjava, reklamacija, sprememba naslova ali izgubljen paket — je zahtevek s časovnico. Delo poteka po nivojih podpore. Javni README navaja zahtevke, pošto strank, zalogo vrnjenih paketov, naročila pri dobavitelju in ocene zadovoljstva. Zgrajeno z Next.js, React, TypeScript, Prisma in SQLite. Podatki so izmišljeni.</p>
-              <div class="meta"><span class="chip">TypeScript</span><span class="chip">Next.js</span></div>
-              <a class="repo" href="https://github.com/lovro-cus/HelpdeskKopijaZaFaks">Repozitorij na GitHubu</a>
-            </article>
-            <article class="card">
-              <h3>Nevronske mreže in napoved PM10</h3>
-              <p>Študijsko delo s konvolucijskimi mrežami za razvrščanje slik, rekurentnimi mrežami (RNN, GRU, LSTM) za časovne vrste, spletnimi storitvami Flask v Dockerju in projektom LSTM za napoved PM10.</p>
-              <div class="meta"><span class="chip">Python</span><span class="chip">Jupyter</span></div>
-              <a class="repo" href="https://github.com/lovro-cus/rirsu-vaje">Repozitorij na GitHubu</a>
-            </article>
-            <article class="card">
-              <h3>Brezstrežniški zaledni sistem trgovine</h3>
-              <p>Brezstrežniški zaledni sistem za spletno trgovino s prijavo, izdelki, košarico, naročili in uporabniškim profilom. Dogodki pokrivajo registracijo, novo naročilo, nizko zalogo, dnevno poročilo in nalaganje datoteke. Repozitorij vsebuje aplikacijo Serverless Framework in ustrezne funkcije Supabase.</p>
-              <div class="meta"><span class="chip">TypeScript</span><span class="chip">Serverless</span></div>
-              <a class="repo" href="https://github.com/lovro-cus/ecom-serverless">Repozitorij na GitHubu</a>
-            </article>
-            <article class="card">
-              <h3>Rezervacija športnih igrišč</h3>
-              <p>Mikrostoritveni sistem za rezervacijo športnih igrišč: registracija in prijava, prosti termini, ustvarjanje in preklic rezervacije ter pregled lastnih rezervacij. Storitve skrbijo za uporabnike, rezervacije in razpoložljivost, uporabnik pa dostopa prek spletnega vmesnika.</p>
-              <div class="meta"><span class="chip">JavaScript</span><span class="chip">Mikrostoritve</span></div>
-              <a class="repo" href="https://github.com/lovro-cus/igrisca">Repozitorij na GitHubu</a>
-            </article>
-            <article class="card">
-              <h3>Apart Alert</h3>
-              <p>Informacijski sistem za iskanje prostih apartmajev in obveščanje o njih. Repozitorij ima čelni in zaledni del ter Supabase, poleg tega pa nastavitev za CI in namestitev.</p>
-              <div class="meta"><span class="chip">JavaScript</span><span class="chip">Supabase</span></div>
-              <a class="repo" href="https://github.com/lovro-cus/apart-alert">Repozitorij na GitHubu</a>
-            </article>
-            <article class="card">
-              <h3>Infobot</h3>
-              <p>Kratki infografični videi o denarju in ekonomiji za YouTube Shorts in Instagram Reels. Model pripravi idejo in scenarij, strežnik pa naredi glas, podnapise in animacijo ter shrani MP4.</p>
-              <div class="meta"><span class="chip">TypeScript</span><span class="chip">Video</span></div>
-              <a class="repo" href="https://github.com/lovro-cus/infobot">Repozitorij na GitHubu</a>
-            </article>
-            <article class="card">
-              <h3>Zdravstvene meritve</h3>
-              <p>Android aplikacija v Kotlinu in Jetpack Compose za vnos in shranjevanje zdravstvenih meritev. Izvorna koda vključuje lokalno shrambo, prijavo, sinhronizacijo v oblak ter slovenske in angleške nize.</p>
-              <div class="meta"><span class="chip">Kotlin</span><span class="chip">Android</span></div>
-              <a class="repo" href="https://github.com/lovro-cus/composeapp">Repozitorij na GitHubu</a>
-            </article>
-            <article class="card">
-              <h3>X Niche Assistant</h3>
-              <p>Razširitev za Chrome, ki pregleda vidne objave v izbrani niši in pripravi osnutek odgovora. Nič se ne objavi samodejno; odgovor pregledaš in objaviš sam.</p>
-              <div class="meta"><span class="chip">JavaScript</span><span class="chip">Chrome</span></div>
-              <a class="repo" href="https://github.com/lovro-cus/x-niche-assistant">Repozitorij na GitHubu</a>
-            </article>
-            <article class="card">
-              <h3>Sistem zapiskov</h3>
-              <p>Manjša aplikacija za zapiske s čelnim delom v Reactu, zalednim delom v JavaScriptu, testi in potekom CI.</p>
-              <div class="meta"><span class="chip">JavaScript</span><span class="chip">React</span></div>
-              <a class="repo" href="https://github.com/lovro-cus/notes-system">Repozitorij na GitHubu</a>
-            </article>
-          </div>
+          <ul class="list">
+            <li><a href="https://github.com/lovro-cus/HelpdeskKopijaZaFaks"><b>Helpdesk za trgovino Kroj</b><span>Podpora strankam izmišljene trgovine z oblačili, narejena za faks. Vsako naročilo s težavo je zahtevek s časovnico, ki gre po nivojih podpore.</span><em>TypeScript, Next.js</em><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a></li>
+            <li><a href="https://github.com/lovro-cus/rirsu-vaje"><b>Nevronske mreže in PM10</b><span>Študijske vaje: razvrščanje slik, časovne vrste z RNN, GRU in LSTM, storitve Flask v Dockerju in napoved delcev PM10.</span><em>Python, Jupyter</em><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a></li>
+            <li><a href="https://github.com/lovro-cus/ecom-serverless"><b>Trgovina brez strežnika</b><span>Zaledje spletne trgovine s prijavo, izdelki, košarico in naročili. Funkcije se sprožijo ob novem naročilu, nizki zalogi ali za dnevno poročilo.</span><em>TypeScript, Serverless</em><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a></li>
+            <li><a href="https://github.com/lovro-cus/igrisca"><b>Rezervacija igrišč</b><span>Prosti termini, rezervacija in preklic za športna igrišča. Uporabniki, rezervacije in razpoložljivost so ločene storitve.</span><em>JavaScript, mikrostoritve</em><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a></li>
+            <li><a href="https://github.com/lovro-cus/apart-alert"><b>Apart Alert</b><span>Poišče proste apartmaje in o njih pošlje obvestilo.</span><em>JavaScript, Supabase</em><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a></li>
+            <li><a href="https://github.com/lovro-cus/infobot"><b>Infobot</b><span>Kratki videi o denarju in ekonomiji. Model napiše scenarij, strežnik doda glas, podnapise in animacijo ter shrani MP4.</span><em>TypeScript</em><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a></li>
+            <li><a href="https://github.com/lovro-cus/composeapp"><b>Zdravstvene meritve</b><span>Aplikacija za Android, ki meritve hrani v telefonu in jih sinhronizira v oblak. V slovenščini in angleščini.</span><em>Kotlin, Compose</em><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a></li>
+            <li><a href="https://github.com/lovro-cus/x-niche-assistant"><b>X Niche Assistant</b><span>Razširitev za Chrome, ki za objave na X v izbrani niši pripravi osnutek odgovora. Objaviš ga sam.</span><em>JavaScript, Chrome</em><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a></li>
+            <li><a href="https://github.com/lovro-cus/notes-system"><b>Sistem zapiskov</b><span>Aplikacija za zapiske v Reactu, z zaledjem v JavaScriptu, testi in CI.</span><em>JavaScript, React</em><svg class="caron" viewBox="0 0 267 182" aria-hidden="true"><use href="#caron"/></svg></a></li>
+          </ul>
         </div>
       </section>
 
-      <section id="experience">
+      <section class="part" id="about">
         <div class="wrap">
-          <div class="section-head">
-            <h2>Izkušnje in izobrazba</h2>
+          <div class="split">
+            <h2>Več kot 27.000 klicev</h2>
+            <p class="about-text">Toliko sem jih od oktobra 2022 opravil kot študent v tehnični podpori Telekoma Slovenije, s strankami in poslovnimi uporabniki. Vsaka črtica spodaj je en klic.</p>
           </div>
-          <div class="timeline">
-            <article>
-              <div class="when">2025–2027</div>
-              <h3>Magisterij, Informatika in podatkovne tehnologije</h3>
-              <p>FERI, Univerza v Mariboru. Zadnji semester.</p>
-            </article>
-            <article>
-              <div class="when">Oktober 2022 – danes</div>
-              <h3>Študentska tehnična podpora, Telekom Slovenije</h3>
-              <p>Opravil več kot 27.000 klicev strank in poslovnih uporabnikov.</p>
-            </article>
-          </div>
-          <div class="prose" style="margin-top: 28px;">
-            <h3>Jeziki in orodja</h3>
-            <div class="skills">
-              <span class="chip">Python</span>
-              <span class="chip">TypeScript</span>
-              <span class="chip">JavaScript</span>
-              <span class="chip">Kotlin</span>
-              <span class="chip">Shopify</span>
-              <span class="chip">Avtomatizacija z UI / LLM</span>
-            </div>
-            <p style="margin-top: 16px;">Slovenščina (materni jezik) in angleščina (B2).</p>
+          <div class="calls" data-calls role="img" aria-label="27.000 črtic, ena za vsak klic"><i></i><i></i></div>
+          <div class="split after-calls" id="experience">
+            <h2>Delo in študij</h2>
+            <dl class="facts">
+            <div><dt>Delo</dt><dd>Tehnična podpora, Telekom Slovenije<span>Študentsko delo, od oktobra 2022</span></dd></div>
+            <div><dt>Študij</dt><dd>Magisterij, Informatika in podatkovne tehnologije<span>FERI, Univerza v Mariboru, 2025–2027, zadnji semester. Projekti iz strojnega učenja in inteligentnih sistemov, v Pythonu in Google Colabu.</span></dd></div>
+            <div><dt>Programiram</dt><dd>Python, TypeScript, JavaScript, Kotlin<span>Poleg tega Shopify in avtomatizacija z jezikovnimi modeli</span></dd></div>
+            <div><dt>Jeziki</dt><dd>Slovenščina (materni jezik), angleščina (B2)</dd></div>
+            </dl>
+            <div class="portrait" data-avatar data-photo-alt="Portret Lovra Čuša" hidden></div>
           </div>
         </div>
       </section>
 
-      <section id="contact">
-        <div class="wrap contact-grid">
-          <div>
-            <div class="section-head">
-              <h2>Kontakt</h2>
-            </div>
-            <p class="prose">Najlažje me dosežeš po e-pošti. Najdeš me tudi na GitHubu in na omrežju X.</p>
+      <section class="part contact" id="contact">
+        <div class="wrap">
+          <h2>Piši mi</h2>
+          <a class="mail" href="mailto:lovrocus@gmail.com">lovrocus@gmail.com</a>
+          <div class="fallen" data-fallen>
+            <p>E-naslov je brez strešic. Domena tudi.</p>
+            <i aria-hidden="true"><svg viewBox="0 0 267 182"><use href="#caron"/></svg></i><i aria-hidden="true"><svg viewBox="0 0 267 182"><use href="#caron"/></svg></i>
           </div>
-          <ul class="contact-list">
-            <li><a href="mailto:lovrocus@gmail.com"><strong>E-pošta</strong><span>lovrocus@gmail.com</span></a></li>
-            <li><a href="https://github.com/lovro-cus"><strong>GitHub</strong><span>lovro-cus</span></a></li>
-            <li><a href="https://x.com/lovrocus"><strong>X</strong><span>@lovrocus</span></a></li>
+          <ul class="links">
+            <li><a href="https://github.com/lovro-cus">GitHub <span>lovro-cus</span></a></li>
+            <li><a href="https://x.com/lovrocus">X <span>@lovrocus</span></a></li>
+            <li data-cv hidden><a href="/cv.pdf">Življenjepis (PDF)</a></li>
           </ul>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <span>Lovro Čuš · Slovenija</span>
-        <span>Brez sledilnih skript.</span>
-      </div>
-    </footer>
     <script src="/js/site.js"></script>
     <script src="/js/shows.js"></script>
   </body>
