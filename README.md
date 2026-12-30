@@ -1,6 +1,6 @@
 # Lovro Čuš — portfolio
 
-Bilingual personal site for Lovro Čuš. English is at `/en/`, Slovenian at `/sl/`. The site is static HTML, CSS, and a small script. There is no build step and no tracking.
+Bilingual personal site for Lovro Čuš. English is at `/en/`, Slovenian at `/sl/`. The site is static HTML, CSS, and a small script. There is no build step.
 
 ## Run locally
 
@@ -12,7 +12,9 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 Open `http://127.0.0.1:4173/en/`. `/` redirects to the saved language, or to English.
 
-`npm start` runs the same local server. `npm run build` does nothing else, because the files are already ready to serve.
+`npm start` runs the same local server.
+
+**After every change in `css/`, `js/`, `img/`, `favicon.svg` or `og.jpg` run `npm run build`** and commit the result. It writes a content hash into the URLs in both HTML files (`/css/styles.css?v=1a2b3c4d`). Browsers keep those files for four hours but always fetch the HTML again, so without a new hash a returning visitor sees the new page with the old styles.
 
 ## Folder structure
 
@@ -31,7 +33,8 @@ favicon.svg         Site icon
 og.jpg              Link preview image
 robots.txt          Crawler rules
 sitemap.xml         English and Slovenian URLs
-package.json        Local start script
+scripts/stamp.js    Writes the content hashes, see above
+package.json        Local start script and the hash script
 ```
 
 ## The frame around the projects

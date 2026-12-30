@@ -296,7 +296,7 @@
     lastY = window.scrollY;
   }
   function tick(t) {
-    var dt = Math.min(64, t - time || 16), ease = 1 - Math.exp(-dt / 85), busy = false; time = t;
+    var dt = Math.max(0, Math.min(64, t - time)), ease = 1 - Math.exp(-dt / 85), busy = false; time = t;
     if (motion) list.forEach(function (s) {
       var r = s.el.getBoundingClientRect(); if (r.bottom < -view || r.top > view * 1.5) return;
       var goal = progress(s), now = s.now === null ? goal : s.now, next = Math.abs(goal - now) < 0.0004 ? goal : now + (goal - now) * ease;

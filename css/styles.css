@@ -54,40 +54,49 @@ ul { list-style: none; padding: 0; }
 .say { margin-top: .5em; font-size: 1.1rem; line-height: 1.35; color: var(--muted); }
 
 /* A piece is a part of a scene. --x, --y: distance from the middle in % of the table, --r: turn, --s: size, --d: how far it follows the pointer.
+   --w, --h: its real size in px. It is made smaller with scale, not with zoom: Safari does not let text go under 9px with zoom.
    js/site.js sets --mx, --my (pointer), --dx, --dy (where it was dragged) and --n (order of arrival). Pieces are light in both themes. */
 .piece {
+  --size: calc(var(--s) * var(--z)); width: calc(var(--w) * var(--size) * 1px); height: calc(var(--h) * var(--size) * 1px);
   position: absolute; z-index: var(--o, 1); left: calc(50% + var(--x) * 1%); top: calc(50% + var(--y) * 1%); rotate: var(--r);
   translate: calc(-50% + var(--dx, 0px) + var(--mx, 0) * var(--d) * 1px) calc(-50% + var(--dy, 0px) + var(--my, 0) * var(--d) * 1px);
   font-family: var(--w-font); color: var(--w-ink); text-decoration: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .piece:hover, .piece:focus-visible { z-index: 5; }
 .piece:active { cursor: grabbing; }
-.piece .scene, .motion .piece .scene { display: block; position: relative; flex: none; height: auto; font-size: 14px; line-height: 1.4; zoom: calc(var(--s) * var(--z)); }
+.piece .scene, .motion .piece .scene { display: block; position: absolute; left: 0; top: 0; flex: none; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); font-size: 14px; line-height: 1.4; scale: var(--size); transform-origin: 0 0; }
+.piece .scene > * { width: 100%; height: 100%; }
 .piece :is(.d-tile, .e-card, .k-card, .r-slide) { box-shadow: 0 1px 2px rgba(0, 0, 0, .22), 0 18px 34px rgba(0, 0, 0, .2); }
-.piece .d-tile { width: 203px; height: 172px; }
-.piece .e-graph { position: relative; top: 0; width: 606px; height: 346px; padding: 14px 16px 0; }
+.piece .e-graph { width: 100%; height: 100%; top: 0; padding: 14px 16px 0; }
 .piece .e-gh { margin-bottom: 14px; font-size: 14px; }
 .piece .e-gh span { font-size: 12px; }
 .piece .e-graph text { font-size: 11px; }
 .piece .e-graph .e-dot text { font-size: 12.5px; }
 .piece .e-graph .l1 { stroke-width: 2.5; }
 .piece .e-graph .l2 { stroke-width: 2; }
-.piece .k-g { width: 340px; height: auto; padding: 14px 15px 4px; }
-.piece .k-gauge { height: auto; }
-.piece .k-meal { width: 470px; height: 92px; gap: 15px; padding: 0 20px 0 10px; }
-.piece .r-slide { width: 324px; height: 640px; background: #111; }
+.piece .k-g { padding: 14px 15px 4px; }
+.piece .k-g .k-h { display: flex; }
+.piece .k-gauge { width: 100%; height: auto; margin: 2px 0 0; }
+.piece .k-meal { gap: 15px; padding: 0 20px 0 10px; border-radius: 20px; }
+.piece .k-photo { width: 72px; height: 72px; border-radius: 13px; }
+.piece .k-mt b { font-size: 16px; }
+.piece .k-ring { width: 46px; height: 46px; }
+.piece .k-kcal { width: 84px; font-size: 13px; }
+.piece .k-kcal i { font-size: 21px; }
+.piece .r-slide { height: 100%; background: #111; }
 .piece .r-stage { height: 568px; }
+.piece .r-bar { height: 72px; }
 .piece .r-bar p span:first-child { opacity: 0; }
 .piece .r-bar p .on { opacity: 1; }
 .piece .r-round.like { background: var(--red); border-color: var(--red); }
 .piece .r-round.like path { fill: #fff; }
 
-.p-ecom { --x: 33; --y: -31; --r: 4deg; --s: .84; --d: 14; }
-.p-desk { --x: -35; --y: -27; --r: -6deg; --s: 1.5; --d: 22; --o: 2; }
-.p-desk2 { --x: -45; --y: -9; --r: 7deg; --s: 1.35; --d: 10; }
-.p-kalo { --x: -33; --y: 35; --r: 5deg; --s: .98; --d: 18; }
-.p-kalo2 { --x: 1; --y: 37; --r: -2deg; --s: .88; --d: 26; }
-.p-kader { --x: 37; --y: 31; --r: -5deg; --s: .72; --d: 24; --o: 2; }
+.p-ecom { --w: 606; --h: 346; --x: 33; --y: -31; --r: 4deg; --s: .84; --d: 14; }
+.p-desk { --w: 203; --h: 172; --x: -35; --y: -27; --r: -6deg; --s: 1.5; --d: 22; --o: 2; }
+.p-desk2 { --w: 203; --h: 172; --x: -45; --y: -9; --r: 7deg; --s: 1.35; --d: 10; }
+.p-kalo { --w: 340; --h: 296; --x: -33; --y: 35; --r: 5deg; --s: .98; --d: 18; }
+.p-kalo2 { --w: 470; --h: 92; --x: 1; --y: 37; --r: -2deg; --s: .88; --d: 26; }
+.p-kader { --w: 324; --h: 640; --x: 37; --y: 31; --r: -5deg; --s: .72; --d: 24; --o: 2; }
 
 .note { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding-block: 18px 16px; border-top: 1px solid var(--line); scroll-margin-top: var(--header); }
 .note h2 { font-size: 1.1rem; font-weight: 700; line-height: 1.5; }
@@ -127,11 +136,10 @@ ul { list-style: none; padding: 0; }
 
 /* ---------- movement ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .js .table .scene { transition: transform 1.05s cubic-bezier(.16, 1, .3, 1), opacity .3s; transition-delay: calc(var(--n, 0) * 70ms); }
-  .js .table:not(.in) .scene { opacity: 0; transform: translate(calc(var(--x) * 14px), calc(var(--y) * 14px)) rotate(calc(var(--x) * .8deg)); }
-  .piece { transition: translate .5s cubic-bezier(.2, .9, .3, 1); }
+  .js .piece { transition: transform 1.05s calc(var(--n, 0) * 70ms) cubic-bezier(.16, 1, .3, 1), opacity .3s calc(var(--n, 0) * 70ms), translate .5s cubic-bezier(.2, .9, .3, 1); }
+  .js .table:not(.in) .piece { opacity: 0; transform: translate(calc(var(--x) * 14px), calc(var(--y) * 14px)) rotate(calc(var(--x) * .8deg)); }
 }
-.piece.held { transition: none; z-index: 6; }
+.js .piece.held { transition: none; z-index: 6; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ---------- other screens ---------- */
