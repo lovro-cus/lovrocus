@@ -56,13 +56,14 @@ ul { list-style: none; padding: 0; }
 
 /* A piece is a part of a scene. --x, --y: distance from the middle in % of the table, --r: turn, --s: size, --d: how far it follows the pointer.
    --w, --h: its real size in px. It is made smaller with scale, not with zoom: Safari does not let text go under 9px with zoom.
-   js/site.js sets --mx, --my (pointer), --dx, --dy (where it was dragged) and --n (order of arrival). Pieces are light in both themes. */
+   js/site.js moves it with translate (pointer, dragging) and sets --n (order of arrival). Pieces are light in both themes. */
 .piece {
   --size: calc(var(--s) * var(--z)); width: calc(var(--w) * var(--size) * 1px); height: calc(var(--h) * var(--size) * 1px);
   position: absolute; z-index: var(--o, 1); left: calc(50% + var(--x) * 1%); top: calc(50% + var(--y) * 1%); rotate: var(--r);
-  translate: calc(-50% + var(--dx, 0px) + var(--mx, 0) * var(--d) * 1px) calc(-50% + var(--dy, 0px) + var(--my, 0) * var(--d) * 1px);
+  translate: -50% -50%;
   font-family: var(--w-font); color: var(--w-ink); text-decoration: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
+.near .piece { will-change: transform, translate; }
 .piece:hover, .piece:focus-visible { z-index: 5; }
 .piece:active { cursor: grabbing; }
 .piece .scene, .motion .piece .scene { display: block; position: absolute; left: 0; top: 0; flex: none; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); font-size: 14px; line-height: 1.4; scale: var(--size); transform-origin: 0 0; }
