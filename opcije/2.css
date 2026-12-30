@@ -1,0 +1,71 @@
+/* Option 2, Kosi: real parts of the four apps lie around the name, everything else stays out of their way. */
+@font-face { font-family: "Familjen"; src: url("/opcije/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Familjen"; src: url("/opcije/fonts/familjen-grotesk-latin-ext.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+106-107, U+10C-10D, U+110-111, U+160-161, U+17D-17E; }
+:root { --font: "Familjen", system-ui, sans-serif; --bg: light-dark(#cdd2d6, #17191b); --ink: light-dark(#0d0f11, #f4f5f6); --muted: light-dark(#454c52, #a4abb1); --line: light-dark(rgba(13, 15, 17, .24), rgba(244, 245, 246, .22)); --z: 1; }
+.js .at-top .brand:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.site-header { font-size: 1.1rem; }
+
+.table { position: relative; height: calc(100vh - var(--header)); height: calc(100svh - var(--header)); min-height: 600px; max-height: 1100px; overflow: clip; display: grid; place-items: center; }
+.mid { position: relative; z-index: 3; display: grid; justify-items: center; text-align: center; pointer-events: none; }
+.mid a { pointer-events: auto; }
+.name { font-size: clamp(4.4rem, 13.2vw, 15rem); font-weight: 700; letter-spacing: -.055em; line-height: .95; white-space: nowrap; }
+.lede { max-width: 25em; margin-top: 1.1em; font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.35; font-weight: 500; text-wrap: balance; }
+
+.piece { position: absolute; z-index: var(--o, 1); left: calc(50% + var(--x) * 1%); top: calc(50% + var(--y) * 1%); translate: calc(-50% + var(--dx, 0px) + var(--mx, 0) * var(--d) * 1px) calc(-50% + var(--dy, 0px) + var(--my, 0) * var(--d) * 1px); rotate: var(--r); cursor: grab; }
+.piece:active { cursor: grabbing; }
+.piece .scene { zoom: calc(var(--s) * var(--z)); }
+.piece:hover { z-index: 5; }
+.piece .d-tile, .piece .e-card, .piece .k-card, .piece .r-slide { box-shadow: 0 1px 2px rgba(0, 0, 0, .22), 0 18px 34px rgba(0, 0, 0, .2); }
+.p-ecom { --x: 33; --y: -31; --r: 4deg; --s: .84; --d: 14; }
+.p-desk { --x: -35; --y: -27; --r: -6deg; --s: 1.5; --d: 22; --o: 2; }
+.p-desk2 { --x: -45; --y: -9; --r: 7deg; --s: 1.35; --d: 10; }
+.p-kalo { --x: -33; --y: 35; --r: 5deg; --s: .98; --d: 18; }
+.p-kalo2 { --x: 1; --y: 34; --r: -2deg; --s: .88; --d: 26; }
+.p-kader { --x: 37; --y: 31; --r: -5deg; --s: .72; --d: 24; --o: 2; }
+
+.note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-block: 18px 16px; border-top: 1px solid var(--line); }
+.note b { font-weight: 700; } .note span { color: var(--muted); }
+
+.part { padding-top: clamp(80px, 12vw, 170px); scroll-margin-top: 0; }
+.part h2 { font-size: clamp(2.6rem, 6.4vw, 6rem); font-weight: 700; letter-spacing: -.05em; line-height: .95; }
+.small { columns: 2; column-gap: clamp(32px, 6vw, 96px); margin-top: clamp(28px, 4vw, 56px); }
+.small li { break-inside: avoid; }
+.small a { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; align-items: baseline; padding: 16px 0 18px; border-top: 1px solid var(--line); text-decoration: none; }
+.small b { font-size: 1.6rem; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+.small em { font-style: normal; font-size: .95rem; color: var(--muted); }
+.small span { grid-column: 1 / -1; font-size: 1.1rem; line-height: 1.4; max-width: 32em; text-wrap: pretty; }
+.small a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.num { font-size: clamp(6rem, 27vw, 30rem); font-weight: 700; letter-spacing: -.05em; line-height: .8; font-variant-numeric: tabular-nums; margin-left: -.04em; white-space: nowrap; }
+.numt { margin-top: clamp(28px, 4vw, 60px); max-width: 24em; font-size: clamp(1.3rem, 2.3vw, 2.1rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px clamp(24px, 4vw, 64px); margin-top: clamp(40px, 6vw, 90px); padding-top: 18px; border-top: 1px solid var(--line); }
+.cols dt { font-weight: 700; font-size: 1.15rem; }
+.cols dd { margin-top: 4px; font-size: 1.1rem; line-height: 1.45; text-wrap: pretty; }
+
+.end { margin-top: clamp(80px, 12vw, 170px); height: 820px; padding: 0 !important; border-top: 1px solid var(--line); }
+.mail { margin-top: 26px; font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; padding: .35em .8em .42em; background: var(--ink); color: var(--bg); text-decoration: none; }
+.mail:hover { text-decoration: underline; }
+.links { display: flex; gap: 28px; margin-top: 14px; font-size: 1.2rem; font-weight: 500; }
+.end .p-kader { --x: -37; --y: 12; --r: 5deg; --s: .8; }
+.end .p-desk { --x: 36; --y: -30; --r: 6deg; --s: 1.4; }
+.end .p-ecom { --x: 34; --y: 26; --r: -4deg; --s: .8; }
+.end .p-kalo { --x: -20; --y: -42; --r: -7deg; --s: .86; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .table .scene { transition: transform 1.05s cubic-bezier(.16, 1, .3, 1), opacity .3s; transition-delay: calc(var(--n, 0) * 70ms); }
+  .js .table:not(.in) .scene { opacity: 0; transform: translate(calc(var(--x) * 14px), calc(var(--y) * 14px)) rotate(calc(var(--x) * .8deg)); }
+  .piece { transition: translate .5s cubic-bezier(.2, .9, .3, 1); }
+  .piece.held { transition: none; z-index: 6; }
+}
+@media (min-width: 1700px) and (min-height: 850px) { :root { --z: 1.28; } }
+@media (max-width: 1240px) { :root { --z: .8; } }
+@media (max-width: 999px) { :root { --z: .68; } .cols { grid-template-columns: 1fr; } .small { columns: 1; } }
+@media (max-width: 719px) {
+  :root { --z: .56; }
+  .name { font-size: 23vw; } .table { min-height: 560px; }
+  .lede { padding-inline: 20px; margin-top: .8em; }
+  .p-ecom { --x: 26; --y: -37; --s: .78; } .p-desk { --x: -29; --y: -31; } .p-desk2 { --x: -44; --y: -17; --s: 1.2; }
+  .p-kalo { --x: -30; --y: 33; --s: .92; } .p-kalo2 { display: none; } .p-kader { --x: 30; --y: 34; --s: .7; }
+  .end { height: 640px; }
+  .end .p-kader { --x: -32; --y: -33; --s: .7; } .end .p-kalo { --x: 24; --y: -35; --s: .95; } .end .p-ecom { --x: 22; --y: 35; --s: .85; } .end .p-desk { --x: -33; --y: 31; --s: 1.3; }
+}
