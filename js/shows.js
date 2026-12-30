@@ -234,7 +234,7 @@
         m = { h: slides[0].offsetHeight, taps: bars.map(function (b, i) { var r = all(b, ".r-round")[like[i] ? 1 : 0]; return { x: feed.offsetLeft + r.offsetLeft + r.offsetWidth / 2, y: feed.offsetHeight - b.offsetHeight / 2 }; }) };
       },
       steps: [0.36, 0.63],
-      world: function (p) { return p > 0.655 ? "kader" : "kader-dark"; },
+      world: function (p, low) { return p > (low ? 0.6 : 0.655) ? "kader" : "kader-dark"; },   // the white sheet comes from below
       update: function (p) {
         var y = 0, w = inout(seg(p, 0.585, 0.09));
         turn.forEach(function (t) { y += inout(seg(p, t, 0.04)); });
@@ -271,7 +271,7 @@
   var make = { desk: desk, ecom: ecom, kalo: kalo, kader: kader };
   var list = shows.map(function (el, i) {
     var scene = make[el.dataset.show](el);
-    scene.el = el; scene.track = one(el, ".show-track"); scene.box = one(el, ".scene"); scene.last = i === shows.length - 1;
+    scene.el = el; scene.track = one(el, ".show-track"); scene.box = one(el, ".scene"); scene.stage = one(el, ".show-stage"); scene.title = one(el, "h3"); scene.last = i === shows.length - 1;
     scene.items = [all(el, ".show-steps li"), all(el, ".show-cap p")]; scene.now = null;
     return scene;
   });
@@ -286,10 +286,16 @@
     var step = p < scene.steps[0] ? 0 : p < scene.steps[1] ? 1 : 2;
     scene.items.forEach(function (items) { only(items, step); });
   }
+  function dress(node, y, low) {   // the colours of the project that is at this height of the screen
+    var world = "";
+    list.forEach(function (s) { var r = s.el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) world = motion && s.world ? s.world(s.now || 0, low) : s.el.dataset.show; });
+    if ((node.dataset.world || "") !== world) { if (world) node.dataset.world = world; else delete node.dataset.world; }
+    return world;
+  }
   function head() {
-    var world = "", y = header.offsetHeight / 2;
-    list.forEach(function (s) { var r = s.el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) world = motion && s.world ? s.world(s.now || 0) : s.el.dataset.show; });
-    if ((header.dataset.world || "") !== world) { if (world) header.dataset.world = world; else delete header.dataset.world; }
+    var world = dress(header, header.offsetHeight / 2);
+    dress(document.body, window.innerHeight - 1, true);
+    list.forEach(function (s) { flag(s.el, "named", s.title.getBoundingClientRect().bottom < 0); });
     var dy = window.scrollY - lastY;
     if (!world || !motion || header.contains(document.activeElement)) flag(header, "away", false);
     else if (Math.abs(dy) > 4) flag(header, "away", dy > 0);
@@ -307,8 +313,9 @@
   }
   function wake() { if (!frame) { time = performance.now(); frame = requestAnimationFrame(tick); } }
   function layout() {
-    motion = allowed.matches; root.classList.toggle("motion", motion); view = window.innerHeight;
+    motion = allowed.matches; root.classList.toggle("motion", motion);
     root.style.setProperty("--header", header.offsetHeight + "px");
+    view = motion ? list[0].stage.offsetHeight : window.innerHeight;   // the smallest screen, it stays the same while the address bar hides
     var w = phone.matches ? 360 : 860, h = phone.matches ? 600 : 640;
     list.forEach(function (s) {
       s.box.style.setProperty("--k", Math.min(s.box.clientWidth / w, motion ? s.box.clientHeight / h : 2, 1.4).toFixed(4));
@@ -321,7 +328,7 @@
   window.addEventListener("scroll", wake, { passive: true });
   var width = window.innerWidth, height = window.innerHeight;
   window.addEventListener("resize", function () {   // phones resize while their address bar hides: only a real change counts
-    if (window.innerWidth === width && Math.abs(window.innerHeight - height) < 140) { view = window.innerHeight; return; }
+    if (window.innerWidth === width && Math.abs(window.innerHeight - height) < 140) { wake(); return; }
     width = window.innerWidth; height = window.innerHeight; layout();
   });
   allowed.addEventListener("change", layout); phone.addEventListener("change", layout);
