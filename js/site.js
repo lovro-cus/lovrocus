@@ -48,56 +48,63 @@
     }, { rootMargin: "-60px 0px 0px" }).observe(name);
   } else if (header) header.classList.remove("at-top");
 
-  // ---------- the carons fall off above the email address ----------
-  var fallen = one("[data-fallen]");
-  if (fallen && !still.matches && "IntersectionObserver" in window) {
-    fallen.classList.add("wait");
+  // runs once, when the element is well inside the screen
+  function seen(el, run) {
+    if (!("IntersectionObserver" in window)) return run();
     var watch = new IntersectionObserver(function (entries) {
-      if (!entries[entries.length - 1].isIntersecting) return;
-      fallen.classList.remove("wait"); fallen.classList.add("drop"); watch.disconnect();
-    }, { rootMargin: "0px 0px -12% 0px" });
-    watch.observe(fallen);
+      if (entries[entries.length - 1].isIntersecting) { watch.disconnect(); run(); }
+    }, { rootMargin: "0px 0px -20% 0px" });
+    watch.observe(el);
   }
 
-  // ---------- 27,000 calls: rows fill up while you scroll, the pointer finds a single call ----------
-  var calls = one("[data-calls]");
-  if (calls) {
-    var TOTAL = 27000, sl = root.lang === "sl", format = new Intl.NumberFormat(sl ? "sl-SI" : "en-GB", { useGrouping: true });
-    var count = document.createElement("b"), scale = document.createElement("ol"), frame = 0, pointed = 0;
-    for (var k = 3; k <= 27; k += 3) {
-      var mark = document.createElement("li");
-      mark.textContent = format.format(k * 1000); mark.style.top = k / 27 * 100 + "%"; scale.appendChild(mark);
-    }
-    calls.appendChild(scale); calls.appendChild(count);
-
-    // whole device pixels per tick, so the pattern stays even at every width
-    var fit = function () {
-      calls.style.removeProperty("--cx"); calls.style.removeProperty("--tick");
-      var dpr = window.devicePixelRatio || 1, cols = TOTAL / +getComputedStyle(calls).getPropertyValue("--rows");
-      var room = calls.parentNode.clientWidth - scale.offsetWidth, px = Math.max(2, Math.floor(room * dpr / cols));
-      calls.style.setProperty("--cx", px / dpr + "px"); calls.style.setProperty("--tick", Math.max(1, Math.round(px * 0.4)) / dpr + "px");
-      draw();
-    };
-    var draw = function () {
-      frame = 0;
-      var box = calls.getBoundingClientRect(), css = getComputedStyle(calls), rows = +css.getPropertyValue("--rows"), cols = TOTAL / rows, row = box.height / rows;
-      var done = still.matches ? 1 : (window.innerHeight * 0.72 - box.top) / box.height;
-      var full = Math.round(Math.max(0, Math.min(1, done)) * rows), n = full * cols;
-      if (pointed) { n = pointed; full = Math.ceil(n / cols); }
-      calls.style.setProperty("--full", full * row + "px");
-      calls.style.setProperty("--y", full * row + "px");
-      count.textContent = (pointed ? (sl ? "klic " : "call ") : "") + format.format(n) + (n === TOTAL && !pointed ? "+" : "");
-    };
-    var wake = function () { if (!frame) frame = requestAnimationFrame(draw); };
-    calls.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      var box = calls.getBoundingClientRect(), rows = +getComputedStyle(calls).getPropertyValue("--rows"), cols = TOTAL / rows;
-      var col = Math.min(cols - 1, Math.max(0, Math.floor((e.clientX - box.left) / box.width * cols))), line = Math.min(rows - 1, Math.max(0, Math.floor((e.clientY - box.top) / box.height * rows)));
-      pointed = line * cols + col + 1; wake();
+  // ---------- the pieces around the name: they fly in, follow the pointer a little and can be moved with the mouse ----------
+  document.querySelectorAll("[data-table]").forEach(function (table) {
+    table.querySelectorAll(".piece").forEach(function (piece, i) {
+      var x = 0, y = 0, from = null, moved = false;
+      piece.style.setProperty("--n", i);
+      piece.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      piece.addEventListener("pointerdown", function (e) {
+        moved = false;
+        if (e.pointerType !== "mouse" || e.button) return;
+        from = { x: e.clientX, y: e.clientY }; piece.setPointerCapture(e.pointerId);
+      });
+      piece.addEventListener("pointermove", function (e) {
+        if (!from) return;
+        var dx = e.clientX - from.x, dy = e.clientY - from.y;
+        if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+        moved = true; piece.classList.add("held");
+        piece.style.setProperty("--dx", x + dx + "px"); piece.style.setProperty("--dy", y + dy + "px");
+      });
+      function drop(e) {
+        if (from && moved) { x += e.clientX - from.x; y += e.clientY - from.y; }
+        from = null; piece.classList.remove("held");
+      }
+      piece.addEventListener("pointerup", drop);
+      piece.addEventListener("pointercancel", drop);
+      // a moved piece is not a clicked link
+      piece.addEventListener("click", function (e) { if (moved) e.preventDefault(); moved = false; });
     });
-    calls.addEventListener("pointerleave", function () { pointed = 0; wake(); });
-    window.addEventListener("scroll", wake, { passive: true });
-    window.addEventListener("resize", fit);
-    fit();
-  }
+    seen(table, function () { requestAnimationFrame(function () { table.classList.add("in"); }); });
+    table.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || still.matches || table.querySelector(".held")) return;
+      table.style.setProperty("--mx", 1 - e.clientX / window.innerWidth * 2);
+      table.style.setProperty("--my", 1 - e.clientY / window.innerHeight * 2);
+    });
+  });
+
+  // ---------- 27,000 calls: the number counts up once ----------
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    if (still.matches) return;
+    var end = +el.getAttribute("data-count"), text = el.textContent;
+    var format = new Intl.NumberFormat(root.lang === "sl" ? "sl-SI" : "en-GB", { useGrouping: true });
+    el.textContent = "0";
+    seen(el, function () {
+      var start = performance.now();
+      requestAnimationFrame(function step(now) {
+        var part = Math.max(0, Math.min(1, (now - start) / 1600));
+        el.textContent = part < 1 ? format.format(Math.round(end * (1 - Math.pow(1 - part, 4)))) : text;
+        if (part < 1) requestAnimationFrame(step);
+      });
+    });
+  });
 })();
