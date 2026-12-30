@@ -26,7 +26,7 @@ css/shows.css       The four main project sections, each in the look of its own 
 js/site.js          Theme toggle, language memory, photo and CV checks, the 27,000 ticks, the falling carons
 js/shows.js         Scroll animations of the four project sections
 fonts/              Self-hosted fonts: Sofia Sans for the frame, the rest for the four apps (SIL Open Font License, see OFL.txt)
-img/                Borvane HelpDesk wordmark (used as a mask), frames from the Storm Goggles videos
+img/                Borvane HelpDesk wordmark, used as a mask
 favicon.svg         Site icon
 og.jpg              Link preview image
 robots.txt          Crawler rules
@@ -40,7 +40,6 @@ Everything that is not one of the four project sections is black on yellow (yell
 
 - Both carons in the big name are separate elements that drop onto the C and the s. The same shape is every arrow on the page (`#caron` in the SVG sprite).
 - The tick field in the About section is exactly 27,000 ticks: `--cols` x `--rows` in `css/styles.css`, 250 x 108 or 125 x 216 on phones. Keep the product when you change one of them.
-- Storm Goggles frames are saved in `img/storm-goggles/`, so visitors load nothing from YouTube. To add a video, save a 480 x 853 webp there and add a list item in both languages.
 - `og.jpg` is a screenshot of the name and the four project labels at 1200 x 630.
 
 ## Project sections

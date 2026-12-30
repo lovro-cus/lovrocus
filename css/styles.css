@@ -1,4 +1,4 @@
-/* The frame around the four project sections: header, intro, Storm Goggles, other projects, about, contact.
+/* The frame around the four project sections: header, intro, other projects, about, contact.
    One typeface, one colour. Yellow is Lovro, every other colour belongs to a project (css/shows.css).
    The chevron used everywhere is the caron from Čuš. */
 
@@ -102,19 +102,8 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; line-height: 1; }
 .split { display: grid; grid-template-columns: var(--col); gap: 28px var(--gap); }
 @media (min-width: 1000px) { .side { position: sticky; top: calc(var(--header) + 24px); align-self: start; } }
 .side p { margin: 18px 0 0; font-size: 1.15rem; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
-.more { display: inline-flex; align-items: center; gap: .5em; margin-top: 18px; font-size: 1.15rem; font-weight: 700; }
-.more .caron, .list .caron { rotate: -90deg; transition: translate .2s; }
-.more:hover .caron, .list a:hover .caron { translate: 5px 0; }
-
-/* Storm Goggles: frames from the real videos */
-.stills { list-style: none; margin: 0 calc((100vw - var(--page)) / -2) 0 0; padding: 0 calc((100vw - var(--page)) / 2) 14px 0; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
-.stills li { flex: none; width: clamp(168px, 17vw, 236px); scroll-snap-align: start; }
-.stills a { display: block; text-decoration: none; }
-.stills span { display: block; overflow: hidden; background: #2a2520; }
-.stills img { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; transition: scale .5s cubic-bezier(.22, 1, .36, 1); }
-.stills a:hover img { scale: 1.04; }
-.stills b { display: block; margin-top: 10px; font-size: 1.12rem; font-weight: 700; line-height: 1.22; text-wrap: balance; }
-.stills a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+.list .caron { rotate: -90deg; transition: translate .2s; }
+.list a:hover .caron { translate: 5px 0; }
 
 /* other projects: a plain list, no cards */
 .list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
@@ -213,7 +202,6 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; line-height: 1; }
   .name .sp { display: none; }
   .intro { padding-bottom: 44px; }
   .four { padding-bottom: 18px; }
-  .stills li { width: 47vw; max-width: 210px; }
   .list a { grid-template-columns: 1fr 14px; padding: 15px 0 17px; }
   .list span, .list em { grid-column: 1; }
   .list .caron { grid-column: 2; grid-row: 1; }
