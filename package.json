@@ -4,6 +4,6 @@
   "description": "Personal portfolio for Lovro Čuš",
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 127.0.0.1",
-    "build": "node -e \"console.log('static site')\""
+    "build": "node scripts/stamp.js"
   }
 }
