@@ -2,15 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://lovrocus.si/en/</loc>
+    <loc>https://lovrocus.si/</loc>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lovrocus.si/en/"/>
     <xhtml:link rel="alternate" hreflang="sl" href="https://lovrocus.si/sl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lovrocus.si/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lovrocus.si/"/>
+  </url>
+  <url>
+    <loc>https://lovrocus.si/en/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lovrocus.si/en/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://lovrocus.si/sl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lovrocus.si/"/>
   </url>
   <url>
     <loc>https://lovrocus.si/sl/</loc>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://lovrocus.si/en/"/>
     <xhtml:link rel="alternate" hreflang="sl" href="https://lovrocus.si/sl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lovrocus.si/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lovrocus.si/"/>
   </url>
 </urlset>
