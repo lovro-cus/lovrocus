@@ -59,8 +59,11 @@
 
   // ---------- the pieces around the name: they fly in, follow the pointer a little and can be moved with the mouse ----------
   document.querySelectorAll("[data-table]").forEach(function (table) {
+    var pieces = [], mx = 0, my = 0, frame = 0;
+    function put(p) { p.el.style.translate = "calc(-50% + " + (p.x + mx * p.d).toFixed(1) + "px) calc(-50% + " + (p.y + my * p.d).toFixed(1) + "px)"; }
     table.querySelectorAll(".piece").forEach(function (piece, i) {
-      var x = 0, y = 0, from = null, moved = false;
+      var x = 0, y = 0, from = null, moved = false, self = { el: piece, x: 0, y: 0, d: +getComputedStyle(piece).getPropertyValue("--d") || 0 };
+      pieces.push(self);
       piece.style.setProperty("--n", i);
       piece.addEventListener("dragstart", function (e) { e.preventDefault(); });
       piece.addEventListener("pointerdown", function (e) {
@@ -73,7 +76,7 @@
         var dx = e.clientX - from.x, dy = e.clientY - from.y;
         if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
         moved = true; piece.classList.add("held");
-        piece.style.setProperty("--dx", x + dx + "px"); piece.style.setProperty("--dy", y + dy + "px");
+        self.x = x + dx; self.y = y + dy; put(self);
       });
       function drop(e) {
         if (from && moved) { x += e.clientX - from.x; y += e.clientY - from.y; }
@@ -87,9 +90,12 @@
     seen(table, function () { requestAnimationFrame(function () { table.classList.add("in"); }); });
     table.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse" || still.matches || table.querySelector(".held")) return;
-      table.style.setProperty("--mx", 1 - e.clientX / window.innerWidth * 2);
-      table.style.setProperty("--my", 1 - e.clientY / window.innerHeight * 2);
+      mx = 1 - e.clientX / window.innerWidth * 2; my = 1 - e.clientY / window.innerHeight * 2;
+      if (!frame) frame = requestAnimationFrame(function () { frame = 0; pieces.forEach(put); });
     });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (entries) {   // own layers only while the pieces are on the screen
+      table.classList.toggle("near", entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: "30% 0px" }).observe(table);
   });
 
   // ---------- 27,000 calls: the number counts up once ----------
